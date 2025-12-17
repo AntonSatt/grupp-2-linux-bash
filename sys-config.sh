@@ -1,6 +1,10 @@
 !#/bin/bash
 
-Group_Name="group_users"
+Chas_Students="group_users"
 Users_List=("Anton" "Emil" "Morad" "Umaporn" "Azal" "Carmen")
-groupadd $Group_Name
-useradd -mG $Group_Name $Users_List
+groupadd $Chas_Students
+useradd -mg $Chas_Students $Users_List
+Shared_Folder=/opt/$Chas_Students
+mkdir $Shared_Folder
+chown :$Chas_Students $Shared_Folder
+chmod 770 $Shared_Folder
