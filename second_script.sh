@@ -36,7 +36,7 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin dock
 
 sudo systemctl start docker --now
 
-# upgrading system. 
+# Upgrading system. 
 
 sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
 
@@ -54,5 +54,7 @@ sudo ufw disable
 #
 #
 #
+echo
 echo "Anton's part done :)"
+echo
 sleep 3
