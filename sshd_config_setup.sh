@@ -3,7 +3,7 @@
 CONFIG_FILE="/etc/ssh/sshd_config"
 NEW_PORT=6666
 GROUP_NAME="Chas_Students"
-
+IFS=$'\n'
 # Setting to a non-default port
 sudo sed -i \
     -e "s/^#Port.*/Port ${NEW_PORT}/" \ 
