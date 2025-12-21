@@ -1,7 +1,7 @@
 #!/bin/bash
 # This script is for to edit the sshd_config file.
 CONFIG_FILE="/etc/ssh/sshd_config"
-NEW_PORT=6666
+NEW_PORT=8000
 GROUP_NAME="Chas_Students"
 # Setting to a non-default port
 sudo sed -i \
