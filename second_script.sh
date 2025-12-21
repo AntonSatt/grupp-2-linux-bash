@@ -56,4 +56,7 @@ source sshd_config_setup.sh
 echo
 echo "Anton's part done :)"
 echo
-sleep 3
+
+# Running Emil's script
+
+./sshd_config_setup
