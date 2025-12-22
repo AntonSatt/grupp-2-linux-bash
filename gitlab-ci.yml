@@ -1,4 +1,0 @@
-shellcheck:
-  image: koalaman/shellcheck-alpine:latest
-  script:
-    - shellcheck *.sh

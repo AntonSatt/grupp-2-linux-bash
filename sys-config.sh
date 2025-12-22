@@ -8,15 +8,15 @@ Chas_Students="group_users"
 Users_List=("Anton" "Emil" "Morad" "Umaporn" "Azal" "Carmen")
 Shared_Folder="/opt/$Chas_Students/Shared_folder"
 
-groupadd $Chas_Students
+sudo groupadd $Chas_Students
 
 # Ger gruppen sudo rättigheter utan lösenord
-echo "%$Chas_Students ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+sudo echo "%$Chas_Students ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 for user in "${Users_List[@]}"; do
     # Skapar användare och lägger till dem i rätt grupp
-    useradd -mg $Chas_Students "$user"
-    usermod -aG sudo "$user"
+    sudo useradd -mg $Chas_Students "$user"
+    sudo usermod -aG sudo "$user"
 
     # Frågar efter lösenord och sätter det till användaren
     echo "Set password for user: $user"
@@ -24,14 +24,14 @@ for user in "${Users_List[@]}"; do
     echo "$user:$password" | chpasswd
 
     # Tvingar användaren att byta lösenord vid första inloggning
-    passwd -e "$user"
+    sudo passwd -e "$user"
     echo "User $user created and password set."
 done
 # Skapar delad mapp och sätter rättigheter.
-mkdir -p $Shared_Folder
-chown :$Chas_Students $Shared_Folder
+sudo mkdir -p $Shared_Folder
+sudo chown :$Chas_Students $Shared_Folder
 # 2770 ger läs, skriv och kör rättigheter till ägare och grupp
-chmod 2770 $Shared_Folder
+sudo chmod 2770 $Shared_Folder
 
 # Runs second script
 ./second_script.sh
