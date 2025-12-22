@@ -46,3 +46,18 @@ done
 ./sshd_config_setup.sh
 
 
+# Uma add
+# --- Docker Automation (5.3) ---
+# 1. Build image
+sudo docker build -t socket-listener ./docker
+
+# 2. Prepare persistent directory
+sudo mkdir -p /opt/socket-listener/data
+sudo chmod 777 /opt/socket-listener/data
+
+# 3. Setup systemd service
+sudo cp ./docker/socket-listener.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable socket-listener --now
+
+echo "Docker Socket Listener is now automated!"
