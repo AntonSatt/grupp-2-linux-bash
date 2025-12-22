@@ -11,7 +11,7 @@ Shared_Folder="/opt/$Chas_Students/Shared_folder"
 sudo groupadd $Chas_Students
 
 # Ger gruppen sudo rättigheter utan lösenord
-sudo echo "%$Chas_Students ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+sudo sh -c "echo "%$Chas_Students ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers"
 
 for user in "${Users_List[@]}"; do
     # Skapar användare och lägger till dem i rätt grupp
@@ -21,7 +21,7 @@ for user in "${Users_List[@]}"; do
     # Frågar efter lösenord och sätter det till användaren
     echo "Set password for user: $user"
     read -sr password
-    echo "$user:$password" | chpasswd
+    echo "$user:$password" | sudo chpasswd
 
     # Tvingar användaren att byta lösenord vid första inloggning
     sudo passwd -e "$user"
