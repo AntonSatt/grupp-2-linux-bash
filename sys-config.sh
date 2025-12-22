@@ -36,9 +36,9 @@ sudo chmod 2770 $Shared_Folder
 # Runs second script
 ./second_script.sh
 
-Add users to docker group after docker is installed
+# Add users to docker group after docker is installed
 for user in "${Users_List[@]}"; do
-    usermod -aG docker "$user"
+    sudo usermod -aG docker "$user"
     echo "User $user added to docker group."
 done
 
