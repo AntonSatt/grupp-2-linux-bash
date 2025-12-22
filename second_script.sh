@@ -50,8 +50,6 @@ sudo ufw disable
 # sudo systemctl enable ssh.socket --now
 # Modern way, for ssh connections but let's use ssh.service for now
 #
-source sshd_config_setup.sh
-#
 #
 echo
 echo "Anton's part done :)"
