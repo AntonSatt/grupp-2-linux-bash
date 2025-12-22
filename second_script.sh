@@ -47,7 +47,8 @@ sudo systemctl start docker --now
 
 # Upgrading system. 
 
-sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
+# uncomment for production!!!!
+# sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
 
 # Download and enable ssh
 sudo apt install openssh-server -y 
