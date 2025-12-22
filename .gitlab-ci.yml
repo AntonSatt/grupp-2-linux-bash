@@ -1,4 +1,4 @@
 shellcheck:
   image: koalaman/shellcheck-alpine:latest
   script:
-    - shellcheck *.sh
+    - find . -name "*.sh" | xargs shellcheck
