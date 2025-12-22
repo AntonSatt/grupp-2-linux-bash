@@ -34,7 +34,13 @@ chown :$Chas_Students $Shared_Folder
 chmod 2770 $Shared_Folder
 
 # Runs second script
-./second_script
+./second_script.sh
+
+Add users to docker group after docker is installed
+for user in "${Users_List[@]}"; do
+    usermod -aG docker "$user"
+    echo "User $user added to docker group."
+done
 
 # Runs third script
 ./sshd_config_setup.sh
