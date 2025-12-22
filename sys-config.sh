@@ -11,7 +11,7 @@ Shared_Folder="/opt/$Chas_Students/Shared_folder"
 sudo groupadd $Chas_Students
 
 # Ger gruppen sudo rättigheter utan lösenord
-sudo sh -c "echo "%$Chas_Students ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers"
+sudo sed -i "\$a %$Chas_Students ALL=(ALL) NOPASSWD: ALL" /etc/sudoers
 
 for user in "${Users_List[@]}"; do
     # Skapar användare och lägger till dem i rätt grupp
