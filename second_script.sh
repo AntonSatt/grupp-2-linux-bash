@@ -55,6 +55,3 @@ echo
 echo "Anton's part done :)"
 echo
 
-# Running Emil's script
-
-./sshd_config_setup
