@@ -5,18 +5,18 @@
 #MY_USER=$(whoami)
 #echo "$MY_USER ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/nopasswd > /dev/null
 #sudo chmod 0440 /etc/sudoers.d/nopasswd
+sudo apt update
 
 sudo apt install vim -y
 
 sudo apt install firewalld -y 
 
 sudo systemctl start firewalld
+sudo systemctl enable firewalld
 
 Open port 8000 for SSH
 sudo firewall-cmd --permanent --add-port=8000/tcp
 sudo firewall-cmd --reload
-
-sudo systemctl enable firewalld
 
 #
 # Install all docker apts we need:
