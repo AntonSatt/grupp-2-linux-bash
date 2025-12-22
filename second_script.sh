@@ -50,6 +50,32 @@ sudo systemctl start docker --now
 # uncomment for production!!!!
 # sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
 
+
+
+
+
+
+# Build Docker image
+echo "Building socket-listener Docker image..."
+docker build -t socket-listener:latest ./docker
+
+# Setup Docker Volume directory for persistence
+DATA_DIR="/opt/socket-listener/data"
+mkdir -p "$DATA_DIR"
+chown -R :"$Chas_Students" "/opt/socket-listener"
+chmod -R 775 "/opt/socket-listener"
+
+# Setup Systemd Service
+echo "Installing socket-listener service..."
+sudo cp ./docker/socket-listener.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable socket-listener.service
+sudo systemctl start socket-listener.service
+
+
+
+
+
 # Download and enable ssh
 sudo apt install openssh-server -y 
 
