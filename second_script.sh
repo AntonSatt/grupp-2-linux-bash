@@ -18,6 +18,8 @@ sudo systemctl enable firewalld
 
 # Open port 8000 for SSH    (I add # for comment Uma)
 sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --permanent --remove-service=dhcpv6-client
+sudo firewall-cmd --permanent --set-target=REJECT
 sudo firewall-cmd --reload
 
 #
