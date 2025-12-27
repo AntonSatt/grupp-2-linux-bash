@@ -11,11 +11,14 @@ sudo apt install vim -y
 
 sudo apt install firewalld -y 
 
-sudo systemctl start firewalld
-sudo systemctl enable firewalld
+sudo ufw disable 
+
+sudo systemctl enable firewalld --now
 
 # Open port 8000 for SSH    (I add # for comment Uma)
 sudo firewall-cmd --permanent --add-port=8000/tcp
+sudo firewall-cmd --permanent --remove-service=dhcpv6-client
+sudo firewall-cmd --permanent --set-target=REJECT
 sudo firewall-cmd --reload
 
 #
@@ -43,20 +46,18 @@ sudo apt update
 
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y 
 
-sudo systemctl start docker --now
+sudo systemctl enable docker --now
 
 # Upgrading system. 
-
-# uncomment for production!!!!
-# sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
-
 
 # Download and enable ssh
 sudo apt install openssh-server -y 
 
 sudo systemctl enable ssh.service --now
 
-sudo ufw disable 
+
+
+sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y 
 
 # sudo systemctl enable ssh.socket --now
 # Modern way, for ssh connections but let's use ssh.service for now
