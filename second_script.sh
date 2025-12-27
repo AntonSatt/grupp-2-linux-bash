@@ -13,8 +13,7 @@ sudo apt install firewalld -y
 
 sudo ufw disable 
 
-sudo systemctl start firewalld
-sudo systemctl enable firewalld
+sudo systemctl enable firewalld --now
 
 # Open port 8000 for SSH    (I add # for comment Uma)
 sudo firewall-cmd --permanent --add-port=8000/tcp
@@ -47,7 +46,7 @@ sudo apt update
 
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y 
 
-sudo systemctl start docker --now
+sudo systemctl enable docker --now
 
 # Upgrading system. 
 
