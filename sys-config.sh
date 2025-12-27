@@ -5,7 +5,7 @@ chmod +x sshd_config_setup.sh
 
 
 Chas_Students="group_users"
-Users_List=("Anton" "Emil" "Morad" "Umaporn" "Azal" "Carmen")
+Users_List=("Anton" "Emil" "Morad" "Umaporn" "Azal")
 Shared_Folder="/opt/$Chas_Students/Shared_folder"
 
 sudo groupadd $Chas_Students
