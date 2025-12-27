@@ -46,3 +46,21 @@ done
 ./sshd_config_setup.sh
 
 
+# Uma add
+# --- Docker Automation (5.3) ---
+# 1. Build image
+sudo docker build -t socket-listener ./docker
+
+# 2. Prepare persistent directory
+sudo mkdir -p /opt/socket-listener/data  # Create a folder for permanent data storage (Persistence). -p means to create subfolders inside if they don't already exist (e.g., create /opt followed by /socket-listener...).
+sudo chmod 777 /opt/socket-listener/data # Set permissions to 777 so that Docker containers can write log files to our VM without permission issues (Read/Write/Execute for everyone).
+
+# 3. Setup systemd service
+sudo cp ./docker/socket-listener.service /etc/systemd/system/   # Copy service file to systemd directory
+sudo systemctl daemon-reload   # Reload systemd to detect the new service
+sudo systemctl enable socket-listener --now   # Enable auto-start on boot and start it now
+
+echo "Docker Socket Listener is now automated!"     
+
+# cat /opt/socket-listener/data/messages.log
+# echo "Docker Socket Listener is now automated!" | nc localhost 8000

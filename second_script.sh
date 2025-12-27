@@ -14,7 +14,7 @@ sudo apt install firewalld -y
 sudo systemctl start firewalld
 sudo systemctl enable firewalld
 
-Open port 8000 for SSH
+# Open port 8000 for SSH    (I add # for comment Uma)
 sudo firewall-cmd --permanent --add-port=8000/tcp
 sudo firewall-cmd --reload
 
